@@ -1,0 +1,264 @@
+.page-activites {
+  --fond-entete: var(--noir);
+  --couleur-titre: var(--blanc);
+}
+
+/* ---------- blind test ---------- */
+.blindtest {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding: var(--espace-section) var(--marge);
+  background: var(--bleu);
+  color: var(--blanc);
+}
+
+.partie,
+.fin {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.jeu-infos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  width: 100%;
+}
+
+.manche { color: var(--vert); }
+
+.question {
+  font-family: var(--police-titre);
+  font-weight: 900;
+  font-size: clamp(32px, 6vw, 88px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+/* ---------- lecteur ---------- */
+.lecteur {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.bouton-play {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border: none;
+  border-radius: 50%;
+  background: var(--vert);
+  color: var(--noir);
+  font-size: 22px;
+}
+
+.barre {
+  flex-grow: 1;
+  height: 8px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+}
+
+#barre {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--vert);
+}
+
+/* ---------- réponses ---------- */
+.reponses {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+}
+
+.reponse {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 22px;
+  border: 2px solid var(--blanc);
+  border-radius: 50px;
+  background: none;
+  color: var(--blanc);
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: 16px;
+  text-align: left;
+}
+
+.reponse span {
+  font-weight: 900;
+  color: var(--vert);
+}
+
+.reponse:hover { background: rgba(255, 255, 255, 0.12); }
+
+.reponse.choisie,
+.reponse.bonne {
+  background: var(--vert);
+  border-color: var(--vert);
+  color: var(--noir);
+}
+
+.reponse.choisie span,
+.reponse.bonne span {
+  color: var(--noir);
+}
+
+.reponse.mauvaise {
+  background: none;
+  border-color: var(--rouge);
+  color: var(--rouge);
+  text-decoration: line-through;
+}
+
+.reponse.mauvaise span { color: var(--rouge); }
+
+.reponse:disabled { cursor: default; }
+
+.jeu-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+
+.resultat {
+  font-weight: 500;
+  font-size: 17px;
+}
+
+/* ---------- manches ---------- */
+.manches .etiquette {
+  display: block;
+  margin-bottom: 16px;
+  color: var(--vert);
+}
+
+.manches li {
+  display: flex;
+  gap: 20px;
+  padding: 18px 0;
+  border-top: 2px solid rgba(255, 255, 255, 0.35);
+  opacity: 0.55;
+}
+
+.manches li.active {
+  border-color: var(--vert);
+  opacity: 1;
+}
+
+.numero {
+  font-family: var(--police-titre);
+  font-weight: 900;
+  font-size: 36px;
+  line-height: 1;
+  color: var(--vert);
+}
+
+.manches h3 {
+  margin-bottom: 4px;
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.manches p { font-size: 15px; }
+
+@media (min-width: 768px) {
+  .reponses { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 1024px) {
+  .blindtest {
+    flex-direction: row;
+    gap: 64px;
+  }
+
+  .jeu { flex: 1; }
+  .manches { width: 350px; }
+
+  .partie,
+  .fin {
+    gap: 28px;
+  }
+
+  .bouton-play {
+    width: 88px;
+    height: 88px;
+    font-size: 28px;
+  }
+
+  .reponse {
+    padding: 20px 28px;
+    font-size: 20px;
+  }
+}
+
+/* ---------- ateliers ---------- */
+.ateliers {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: var(--espace-section) var(--marge);
+}
+
+.ateliers-haut {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px 32px;
+}
+
+.liste-ateliers {
+  display: grid;
+  gap: 36px;
+}
+
+.atelier {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.atelier .photo {
+  aspect-ratio: 10 / 7;
+  margin-bottom: 6px;
+}
+
+.atelier-date { color: var(--bleu); }
+
+.atelier h3 {
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+@media (min-width: 768px) {
+  .liste-ateliers { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 1024px) {
+  .ateliers-haut p { font-size: 18px; }
+
+  .liste-ateliers {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 48px 28px;
+  }
+
+  .atelier h3 { font-size: 26px; }
+}

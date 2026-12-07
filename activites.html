@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Activités | Digital Archive</title>
+  <meta name="description" content="Le blind test tech de Digital Archive et les ateliers du festival : Minitel, walkman, casques VR, jeu 8-bit.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@700;900&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/activites.css">
+</head>
+<body class="page-activites">
+
+  <!-- header -->
+  <header class="site-entete">
+    <a href="index.html" class="logo"><img src="assets/logo.svg" alt="Digital Archive"></a>
+    <nav id="menu-principal" class="menu" aria-label="Navigation principale">
+      <ul>
+        <li><a href="programmation.html">Programmation</a></li>
+        <li><a href="activites.html" aria-current="page">Activités</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+      </ul>
+    </nav>
+    <a href="billetterie.html" class="bouton bouton-vert bouton-billets">Billets</a>
+    <button class="menu-bouton" aria-label="Menu" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+
+    <!-- hero -->
+    <section class="hero-page">
+      <p class="etiquette">Jouer · tester · démonter</p>
+      <h1 class="gros-titre">Activités</h1>
+      <p class="intro">Le blind test se joue en ligne avant le festival, puis en version géante sur place.</p>
+    </section>
+
+    <!-- blind test -->
+    <section id="blindtest" class="blindtest">
+
+      <div class="jeu">
+
+        <!-- partie -->
+        <div id="partie" class="partie">
+          <div class="jeu-infos">
+            <p id="manche" class="etiquette manche"></p>
+            <p class="etiquette"><span id="numero"></span> · <span id="score"></span></p>
+          </div>
+
+          <h2 id="question" class="question"></h2>
+
+          <!-- lecteur -->
+          <div id="lecteur" class="lecteur">
+            <button id="play" class="bouton-play" aria-label="Écouter l'extrait">▶</button>
+            <div class="barre"><span id="barre"></span></div>
+            <p id="temps" class="etiquette">0:00</p>
+            <audio id="son"></audio>
+          </div>
+
+          <!-- réponses -->
+          <div id="reponses" class="reponses"></div>
+
+          <div class="jeu-actions">
+            <button id="valider" class="bouton bouton-vert bouton-grand" disabled>Valider</button>
+            <p id="resultat" class="resultat"></p>
+          </div>
+        </div>
+
+        <!-- fin -->
+        <div id="fin" class="fin cache">
+          <p class="etiquette">Partie terminée</p>
+          <h2 id="score-final" class="question"></h2>
+          <p id="texte-final"></p>
+          <button id="rejouer" class="bouton bouton-vert bouton-grand">Rejouer</button>
+        </div>
+
+      </div>
+
+      <!-- manches -->
+      <div class="manches">
+        <h2 class="etiquette">Les 3 manches</h2>
+        <ol>
+          <li data-manche="1">
+            <span class="numero">01</span>
+            <div>
+              <h3>Sons de téléphone</h3>
+              <p>Sonneries, modem, numérotation : reconnais le son à l'oreille.</p>
+            </div>
+          </li>
+          <li data-manche="2">
+            <span class="numero">02</span>
+            <div>
+              <h3>Deviner l'usage</h3>
+              <p>Un objet oublié : à quoi servait-il ?</p>
+            </div>
+          </li>
+          <li data-manche="3">
+            <span class="numero">03</span>
+            <div>
+              <h3>Deviner l'année</h3>
+              <p>Place chaque techno sur la frise.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+    </section>
+
+    <!-- ateliers -->
+    <section class="ateliers">
+      <div class="ateliers-haut">
+        <h2 class="titre-section">Ateliers</h2>
+        <p>Sur place, places limitées, inclus dans le pass.</p>
+      </div>
+      <div id="liste-ateliers" class="liste-ateliers"></div>
+    </section>
+
+  </main>
+
+  <!-- footer -->
+  <footer class="site-pied">
+    <p class="pied-logo">Digital<br>Archive</p>
+    <nav aria-label="Liens du pied de page">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="programmation.html">Programmation</a></li>
+        <li><a href="billetterie.html">Billetterie</a></li>
+        <li><a href="activites.html">Activités</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+      </ul>
+    </nav>
+    <div class="pied-infos">
+      <p>12-14 mars 2027 · Sénart (77)</p>
+      <p>Projet BUT 2 MMI : Clément Haond et Saranjan Jasinthan</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/activites.js"></script>
+</body>
+</html>

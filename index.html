@@ -3,41 +3,139 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- TODO : remplacez par le nom de votre festival -->
-  <title>Digital Archive</title>
-  <link rel="icon" type="image/png" href="images/favicon.png">
+  <title>Digital Archive | Festival tech 12-14 mars 2027</title>
+  <meta name="description" content="Digital Archive, le festival tech qui mélange les vieilles technologies et les nouvelles. Du 12 au 14 mars 2027 à Sénart.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@700;900&display=swap">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/index.css">
 </head>
 <body>
 
+  <!-- header -->
   <header class="site-entete">
-    <!-- TODO : logo + nom du festival -->
-    <p class="logo">Digital Archive</p>
-    <nav aria-label="Navigation principale">
+    <a href="index.html" class="logo"><img src="assets/logo.svg" alt="Digital Archive"></a>
+    <nav id="menu-principal" class="menu" aria-label="Navigation principale">
       <ul>
-        <li><a href="index.html" aria-current="page">Accueil</a></li>
+        <li><a href="programmation.html">Programmation</a></li>
+        <li><a href="activites.html">Activités</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+      </ul>
+    </nav>
+    <a href="billetterie.html" class="bouton bouton-vert bouton-billets">Billets</a>
+    <button class="menu-bouton" aria-label="Menu" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+
+    <!-- hero -->
+    <section class="hero">
+      <p class="etiquette">Festival tech · Édition 01</p>
+      <h1 class="hero-titre">Digital<br>Archive</h1>
+      <div class="hero-infos">
+        <p class="hero-date">12-14 mars 2027</p>
+        <p class="hero-lieu">Sénart (77)<br>3 jours · 2 scènes · 1 labo</p>
+        <a href="billetterie.html" class="bouton bouton-vert bouton-grand">Prendre mon pass</a>
+      </div>
+      <img class="photo photo-hero" src="assets/images/accueil-foule.jpg" alt="La foule devant la scène pendant un concert">
+    </section>
+
+    <!-- line-up -->
+    <section class="lineup">
+      <h2 class="etiquette">Line-up</h2>
+      <div id="liste-evenements" class="lineup-jours"></div>
+      <a href="programmation.html" class="bouton bouton-blanc">Voir toute la programmation</a>
+    </section>
+
+    <!-- temps fort -->
+    <section class="temps-fort">
+      <img class="photo photo-temps-fort" src="assets/images/accueil-algorave.jpg" alt="Un musicien qui joue en live derrière ses machines">
+      <div class="temps-fort-texte">
+        <p class="etiquette">Le temps fort · samedi 13 · 21:00 · Scène Beta</p>
+        <h2 class="gros-titre">Algo<br>rave</h2>
+        <p>Un collectif code sa musique en direct et une IA improvise par-dessus. Le code s'affiche sur un écran géant pendant que la salle danse.</p>
+        <a href="billetterie.html" class="bouton bouton-bleu bouton-grand">Réserver ma place</a>
+      </div>
+    </section>
+
+    <!-- scènes -->
+    <section class="scenes">
+      <article class="scene scene-archive">
+        <p class="etiquette">Scène</p>
+        <h2 class="scene-nom">Archive</h2>
+        <p class="scene-soustitre">La scène du passé</p>
+        <p>Minitel, cassettes, chiptune, sonneries de vieux téléphones. On rallume tout ce qu'on avait oublié au grenier.</p>
+        <img class="photo" src="assets/images/scene-archive.jpg" alt="Une cassette audio">
+      </article>
+      <article class="scene scene-beta">
+        <p class="etiquette">Scène</p>
+        <h2 class="scene-nom">Beta</h2>
+        <p class="scene-soustitre">La scène du futur</p>
+        <p>IA, réalité virtuelle, live coding, objets connectés. Ce qui sortira demain, à tester dès maintenant.</p>
+        <img class="photo" src="assets/images/scene-beta.jpg" alt="Un homme avec un casque de réalité virtuelle">
+      </article>
+    </section>
+
+    <!-- blind test -->
+    <section class="bloc-blindtest">
+      <div class="bloc-blindtest-texte">
+        <p class="etiquette">Blind test · en ligne avant le festival</p>
+        <h2 class="titre-section">Devine la<br>sonnerie.</h2>
+        <p>Sonneries cultes, objets mystères, années à deviner. Les meilleurs scores gagnent des pass.</p>
+      </div>
+      <a href="activites.html#blindtest" class="bouton bouton-vert bouton-grand">Jouer maintenant</a>
+    </section>
+
+    <!-- billets -->
+    <section class="billets">
+      <div class="billets-haut">
+        <h2 class="titre-section">Billets</h2>
+        <p>Accès aux deux scènes et aux ateliers.</p>
+      </div>
+      <ul class="billets-liste">
+        <li class="billet">
+          <div>
+            <p class="etiquette">1 jour</p>
+            <p>Un jour au choix</p>
+          </div>
+          <p class="billet-prix">18€</p>
+        </li>
+        <li class="billet billet-populaire">
+          <div>
+            <p class="etiquette">3 jours</p>
+            <p>Le week-end complet</p>
+          </div>
+          <p class="billet-prix">39€</p>
+        </li>
+        <li class="billet">
+          <div>
+            <p class="etiquette">Étudiant</p>
+            <p>3 jours, sur justificatif</p>
+          </div>
+          <p class="billet-prix">25€</p>
+        </li>
+      </ul>
+      <a href="billetterie.html" class="bouton">Choisir mon pass</a>
+    </section>
+
+  </main>
+
+  <!-- footer -->
+  <footer class="site-pied">
+    <p class="pied-logo">Digital<br>Archive</p>
+    <nav aria-label="Liens du pied de page">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
         <li><a href="programmation.html">Programmation</a></li>
         <li><a href="billetterie.html">Billetterie</a></li>
         <li><a href="activites.html">Activités</a></li>
         <li><a href="a-propos.html">À propos</a></li>
       </ul>
     </nav>
-  </header>
-
-  <main>
-    <h1>Digital Archive</h1>
-
-    <!-- TODO séance 2 : hero + section « à la une » -->
-    <!-- TODO séance 7 : les cartes seront générées ici par JavaScript -->
-    <section id="programmation" aria-labelledby="titre-prog">
-      <h2 id="titre-prog">À l'affiche</h2>
-      <div id="liste-evenements"><!-- généré en JS --></div>
-    </section>
-  </main>
-
-  <footer class="site-pied">
-    <p>Projet BUT 2 — <!-- TODO : vos noms --></p>
+    <div class="pied-infos">
+      <p>12-14 mars 2027 · Sénart (77)</p>
+      <p>Projet BUT 2 MMI : Clément Haond et Saranjan Jasinthan</p>
+    </div>
   </footer>
 
   <script type="module" src="js/main.js"></script>

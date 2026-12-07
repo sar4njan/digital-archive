@@ -1,35 +1,252 @@
-/* ==========================================================================
-   Festi'JS — feuille de style principale
-   Écrite en MOBILE FIRST : le style de base vise le petit écran,
-   les media queries `min-width` viennent ensuite ÉLARGIR la mise en page.
-   ========================================================================== */
-
-/* --- 1. Variables de thème (à personnaliser séance 10 avec Sass) --------- */
-:root {
-  --couleur-fond: #ffffff;
-  --couleur-texte: #1f2430;
-  --couleur-accent: #1f3a5f;
-  --espace: 1rem;
+/* ---------- hero ---------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 16px var(--marge) 24px;
+  background: var(--bleu);
+  color: var(--blanc);
 }
 
-/* --- 2. Reset minimal --------------------------------------------------- */
-*, *::before, *::after { box-sizing: border-box; }
-body, h1, h2, h3, p, ul { margin: 0; padding: 0; }
-ul { list-style: none; }
-img { max-width: 100%; height: auto; display: block; }
+.hero .etiquette { color: var(--vert); }
 
-/* --- 3. Base ------------------------------------------------------------ */
-body {
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  line-height: 1.5;
-  color: var(--couleur-texte);
-  background: var(--couleur-fond);
+.hero-titre {
+  font-family: var(--police-titre);
+  font-weight: 900;
+  font-size: clamp(50px, 13vw, 185px);
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--vert);
 }
 
-/* --- 4. Composants ------------------------------------------------------ */
-/* TODO séance 2 : en-tête, hero, cartes */
+.hero-infos {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
 
+.hero-date {
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1;
+  text-transform: uppercase;
+}
 
-/* --- 5. Points de rupture ----------------------------------------------- */
-/* @media (min-width: 48em) { ... }   tablette */
-/* @media (min-width: 75em) { ... }   grand écran */
+.hero-lieu { font-weight: 500; }
+
+.photo-hero { aspect-ratio: 7 / 6; }
+
+@media (min-width: 1024px) {
+  .hero {
+    gap: 40px;
+    padding-bottom: 48px;
+  }
+
+  .hero-infos {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 48px;
+  }
+
+  .hero-infos .bouton { margin-left: auto; }
+
+  .hero-lieu { font-size: 20px; }
+  .photo-hero { aspect-ratio: 14 / 5; }
+}
+
+/* ---------- line-up ---------- */
+.lineup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding: var(--espace-section) var(--marge);
+  background: var(--noir);
+  color: var(--blanc);
+  text-align: center;
+}
+
+.lineup > .etiquette { color: var(--vert); }
+
+.lineup-jours {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 1200px;
+}
+
+.lineup-jour .etiquette { margin-bottom: 10px; }
+
+.lineup-noms {
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: clamp(20px, 3.6vw, 52px);
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.lineup-noms strong {
+  font-weight: 900;
+  font-size: 1.3em;
+  color: var(--vert);
+}
+
+/* ---------- temps fort ---------- */
+.temps-fort {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: var(--espace-section) var(--marge);
+}
+
+.temps-fort-texte {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.temps-fort .etiquette { color: var(--bleu); }
+.temps-fort .gros-titre { font-size: clamp(72px, 10vw, 140px); }
+
+@media (min-width: 1024px) {
+  .temps-fort {
+    flex-direction: row;
+    align-items: center;
+    gap: 56px;
+  }
+
+  .photo-temps-fort {
+    width: 50%;
+    aspect-ratio: 8 / 7;
+  }
+
+  .temps-fort-texte { flex: 1; }
+  .temps-fort-texte p { font-size: 20px; max-width: 540px; }
+  .temps-fort-texte .etiquette { font-size: 12px; }
+}
+
+/* ---------- les deux scènes ---------- */
+.scene {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 48px var(--marge) 40px;
+}
+
+.scene-archive { background: var(--vert); }
+.scene-beta { background: var(--noir); color: var(--blanc); }
+
+.scene-nom {
+  font-family: var(--police-titre);
+  font-weight: 900;
+  font-size: clamp(48px, 13vw, 60px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.scene-soustitre {
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: 18px;
+}
+
+@media (min-width: 768px) {
+  .scenes { display: flex; }
+  .scene { flex: 1; }
+  .scene-nom { font-size: clamp(56px, 6.4vw, 92px); }
+}
+
+@media (min-width: 1024px) {
+  .scene { padding-top: 72px; padding-bottom: 56px; }
+  .scene-soustitre { font-size: 24px; }
+}
+
+/* ---------- bloc blind test ---------- */
+.bloc-blindtest {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: var(--espace-section) var(--marge);
+  background: var(--bleu);
+  color: var(--blanc);
+}
+
+.bloc-blindtest-texte {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bloc-blindtest .etiquette { color: var(--vert); }
+
+@media (min-width: 1024px) {
+  .bloc-blindtest {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .bloc-blindtest-texte p { font-size: 20px; }
+  .bloc-blindtest-texte .etiquette { font-size: 12px; }
+}
+
+/* ---------- billets ---------- */
+.billets {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding: var(--espace-section) var(--marge);
+}
+
+.billets-haut,
+.billets-liste {
+  width: 100%;
+}
+
+.billets-haut {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px 32px;
+}
+
+.billet {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+  border-top: 2px solid var(--noir);
+}
+
+.billet-prix {
+  font-family: var(--police-titre);
+  font-weight: 900;
+  font-size: clamp(52px, 8vw, 120px);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.billet-populaire .billet-prix { color: var(--bleu); }
+
+@media (min-width: 1024px) {
+  .billets-haut p { font-size: 20px; }
+
+  .billets-liste {
+    display: flex;
+    border-top: 3px solid var(--noir);
+  }
+
+  .billet {
+    flex: 1;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    border-top: none;
+    padding-top: 32px;
+  }
+}

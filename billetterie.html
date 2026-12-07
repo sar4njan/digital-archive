@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billetterie | Digital Archive</title>
+  <meta name="description" content="Pass 1 jour, 3 jours ou étudiant pour le festival Digital Archive, du 12 au 14 mars 2027 à Sénart.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@700;900&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/billetterie.css">
+</head>
+<body>
+
+  <!-- header -->
+  <header class="site-entete">
+    <a href="index.html" class="logo"><img src="assets/logo.svg" alt="Digital Archive"></a>
+    <nav id="menu-principal" class="menu" aria-label="Navigation principale">
+      <ul>
+        <li><a href="programmation.html">Programmation</a></li>
+        <li><a href="activites.html">Activités</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+      </ul>
+    </nav>
+    <a href="billetterie.html" class="bouton bouton-vert bouton-billets" aria-current="page">Billets</a>
+    <button class="menu-bouton" aria-label="Menu" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+
+    <!-- hero -->
+    <section class="hero-page">
+      <p class="etiquette">Pass en vente · places limitées</p>
+      <h1 class="gros-titre">Billetterie</h1>
+      <p class="intro">Un pass donne accès aux deux scènes et aux ateliers du ou des jours choisis. Le billet est envoyé par mail avec un QR code.</p>
+    </section>
+
+    <!-- pass -->
+    <section class="liste-pass">
+
+      <article class="pass" data-nom="Pass 1 jour" data-prix="18">
+        <div class="pass-haut">
+          <h2 class="etiquette">1 jour</h2>
+        </div>
+        <p class="pass-prix">18€</p>
+        <p class="pass-detail">Un jour au choix</p>
+        <ul class="pass-inclus">
+          <li>Les deux scènes</li>
+          <li>1 atelier réservé</li>
+          <li>Blind test en ligne</li>
+        </ul>
+        <button class="bouton bouton-bleu bouton-grand bouton-choisir">Choisir ce pass</button>
+      </article>
+
+      <article class="pass pass-populaire" data-nom="Pass 3 jours" data-prix="39">
+        <div class="pass-haut">
+          <h2 class="etiquette">3 jours</h2>
+          <p class="badge">Le plus pris</p>
+        </div>
+        <p class="pass-prix">39€</p>
+        <p class="pass-detail">Le week-end complet</p>
+        <ul class="pass-inclus">
+          <li>Les deux scènes, 3 jours</li>
+          <li>Ateliers illimités</li>
+          <li>Blind test géant sur place</li>
+          <li>Accès prioritaire au concert de clôture</li>
+        </ul>
+        <button class="bouton bouton-grand bouton-choisir">Choisir ce pass</button>
+      </article>
+
+      <article class="pass" data-nom="Pass étudiant" data-prix="25">
+        <div class="pass-haut">
+          <h2 class="etiquette">Étudiant</h2>
+        </div>
+        <p class="pass-prix">25€</p>
+        <p class="pass-detail">3 jours, sur justificatif</p>
+        <ul class="pass-inclus">
+          <li>Les deux scènes, 3 jours</li>
+          <li>Ateliers illimités</li>
+          <li>Blind test géant sur place</li>
+        </ul>
+        <button class="bouton bouton-bleu bouton-grand bouton-choisir">Choisir ce pass</button>
+      </article>
+
+    </section>
+
+    <!-- panier -->
+    <section class="zone-panier">
+      <div class="panier">
+        <div>
+          <h2 class="etiquette">Ton panier</h2>
+          <p id="panier-nom" class="panier-nom">Aucun pass choisi</p>
+        </div>
+
+        <div class="quantite">
+          <button id="moins" aria-label="Enlever un pass">-</button>
+          <span id="quantite">1</span>
+          <button id="plus" aria-label="Ajouter un pass">+</button>
+        </div>
+
+        <p class="panier-total">
+          <span class="etiquette">Total</span>
+          <span id="total" class="total">0€</span>
+        </p>
+
+        <button id="payer" class="bouton bouton-vert bouton-grand" disabled>Payer</button>
+
+        <p id="message" class="panier-message"></p>
+      </div>
+    </section>
+
+    <!-- infos -->
+    <section class="infos-utiles">
+      <div>
+        <h2>Billet par mail</h2>
+        <p>Un QR code par personne, à montrer sur ton téléphone à l'entrée.</p>
+      </div>
+      <div>
+        <h2>Remboursable</h2>
+        <p>Jusqu'au 1er mars 2027, sans justificatif.</p>
+      </div>
+      <div>
+        <h2>Gratuit -12 ans</h2>
+        <p>Accompagné d'un adulte qui a un pass.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- footer -->
+  <footer class="site-pied">
+    <p class="pied-logo">Digital<br>Archive</p>
+    <nav aria-label="Liens du pied de page">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="programmation.html">Programmation</a></li>
+        <li><a href="billetterie.html">Billetterie</a></li>
+        <li><a href="activites.html">Activités</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+      </ul>
+    </nav>
+    <div class="pied-infos">
+      <p>12-14 mars 2027 · Sénart (77)</p>
+      <p>Projet BUT 2 MMI : Clément Haond et Saranjan Jasinthan</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/billetterie.js"></script>
+</body>
+</html>

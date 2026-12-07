@@ -1,0 +1,317 @@
+/* ---------- variables ---------- */
+:root {
+  --bleu: #2b4bff;
+  --vert: #ccff33;
+  --noir: #0e0e10;
+  --blanc: #ffffff;
+  --gris: #d1d1d6;
+  --rouge: #ff6b6b;
+
+  --police-titre: "Unbounded", sans-serif;
+  --police-texte: "Space Grotesk", sans-serif;
+  --police-mono: "JetBrains Mono", monospace;
+
+  --marge: 20px;
+  --espace-section: 56px;
+
+  --fond-entete: var(--bleu);
+  --couleur-titre: var(--vert);
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --marge: 48px;
+    --espace-section: 96px;
+  }
+}
+
+/* ---------- reset ---------- */
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { max-width: 100%; display: block; }
+button { font-family: inherit; cursor: pointer; }
+a { color: inherit; }
+
+.cache { display: none !important; }
+
+body {
+  font-family: var(--police-texte);
+  line-height: 1.5;
+  color: var(--noir);
+  background: var(--blanc);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ---------- textes ---------- */
+.etiquette {
+  font-family: var(--police-mono);
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.gros-titre,
+.titre-section {
+  font-family: var(--police-titre);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+}
+
+.gros-titre {
+  font-size: clamp(42px, 11vw, 150px);
+  line-height: 0.9;
+}
+
+.titre-section {
+  font-size: clamp(36px, 7vw, 96px);
+  line-height: 0.95;
+}
+
+/* ---------- header ---------- */
+.site-entete {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px var(--marge);
+  background: var(--fond-entete);
+  color: var(--blanc);
+}
+
+.logo img {
+  height: 40px;
+  width: auto;
+}
+
+@media (min-width: 1024px) {
+  .logo img { height: 48px; }
+}
+
+.bouton-billets { margin-left: auto; }
+
+.menu-bouton {
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: var(--blanc);
+  font-size: 20px;
+}
+
+.menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: 24px var(--marge) 32px;
+  background: var(--noir);
+}
+
+.menu.ouvert { display: block; }
+
+.menu ul {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.menu a {
+  font-family: var(--police-titre);
+  font-weight: 900;
+  font-size: 28px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--blanc);
+}
+
+.menu a[aria-current="page"] { color: var(--vert); }
+
+@media (min-width: 1024px) {
+  .menu-bouton { display: none; }
+
+  .menu {
+    display: block;
+    position: static;
+    padding: 0;
+    margin: 0 auto;
+    background: none;
+  }
+
+  .menu ul {
+    flex-direction: row;
+    gap: 40px;
+  }
+
+  .menu a {
+    font-family: var(--police-texte);
+    font-weight: 500;
+    font-size: 17px;
+    text-transform: none;
+  }
+
+  .menu a:hover,
+  .menu a[aria-current="page"] {
+    color: var(--vert);
+  }
+
+  .menu a[aria-current="page"] { text-decoration: underline; }
+
+  .bouton-billets { margin-left: 0; }
+}
+
+/* ---------- hero des pages ---------- */
+.hero-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px var(--marge) 48px;
+  background: var(--fond-entete);
+  color: var(--blanc);
+}
+
+.hero-page .etiquette { color: var(--vert); }
+.hero-page .gros-titre { color: var(--couleur-titre); }
+
+.intro {
+  max-width: 540px;
+  font-size: 17px;
+}
+
+@media (min-width: 1024px) {
+  .hero-page { padding-bottom: 72px; }
+  .intro { font-size: 22px; }
+}
+
+/* ---------- boutons ---------- */
+.bouton {
+  display: inline-block;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 50px;
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: 14px;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: var(--noir);
+  color: var(--blanc);
+  transition: transform 0.2s;
+}
+
+.bouton:hover { transform: translateY(-2px); }
+
+.bouton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.bouton-vert { background: var(--vert); color: var(--noir); }
+.bouton-bleu { background: var(--bleu); color: var(--blanc); }
+.bouton-blanc { background: var(--blanc); color: var(--noir); }
+
+.bouton-grand {
+  padding: 18px 32px;
+  font-size: 16px;
+}
+
+@media (min-width: 1024px) {
+  .bouton-grand {
+    padding: 20px 36px;
+    font-size: 20px;
+  }
+}
+
+/* ---------- étiquettes des scènes ---------- */
+.tag {
+  display: inline-block;
+  padding: 5px 12px;
+  border: 2px solid var(--noir);
+  border-radius: 50px;
+  font-family: var(--police-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.tag-archive { background: var(--vert); border-color: var(--vert); }
+.tag-beta { background: var(--noir); color: var(--blanc); }
+
+/* ---------- photos ---------- */
+.photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--gris);
+  color: #666;
+  font-family: var(--police-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  text-align: center;
+  object-fit: cover;
+}
+
+img.photo { padding: 0; }
+
+/* ---------- footer ---------- */
+.site-pied {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 48px var(--marge) 40px;
+  background: var(--noir);
+  color: var(--blanc);
+}
+
+.pied-logo {
+  font-family: var(--police-titre);
+  font-weight: 900;
+  font-size: 36px;
+  line-height: 0.9;
+  text-transform: uppercase;
+  color: var(--vert);
+}
+
+.site-pied ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.site-pied a {
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.site-pied a:hover { color: var(--vert); }
+
+.pied-infos {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+@media (min-width: 1024px) {
+  .site-pied {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .pied-logo { font-size: 48px; }
+  .pied-infos { text-align: right; }
+}

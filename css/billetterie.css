@@ -1,0 +1,203 @@
+/* ---------- les pass ---------- */
+.liste-pass {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: var(--espace-section) var(--marge) 40px;
+}
+
+.pass {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border: 3px solid var(--noir);
+  border-radius: 24px;
+}
+
+.pass-populaire { background: var(--vert); }
+
+.pass.selectionne {
+  outline: 4px solid var(--bleu);
+  outline-offset: 4px;
+}
+
+.pass-haut {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.badge {
+  padding: 5px 12px;
+  border-radius: 50px;
+  background: var(--noir);
+  color: var(--vert);
+  font-family: var(--police-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.pass-prix {
+  font-family: var(--police-titre);
+  font-weight: 900;
+  font-size: clamp(72px, 8vw, 120px);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.pass-detail {
+  font-weight: 500;
+  font-size: 17px;
+}
+
+.pass-inclus {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 2px solid var(--noir);
+}
+
+.pass-inclus li::before { content: "→ "; }
+
+.pass .bouton {
+  width: 100%;
+  margin-top: 12px;
+}
+
+@media (min-width: 1024px) {
+  .liste-pass {
+    flex-direction: row;
+    gap: 24px;
+  }
+
+  .pass {
+    flex: 1;
+    padding: 32px;
+  }
+}
+
+/* ---------- panier ---------- */
+.zone-panier { padding: 0 var(--marge) 40px; }
+
+.panier {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--noir);
+  color: var(--blanc);
+}
+
+.panier .etiquette { color: var(--vert); }
+
+.panier-nom {
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.quantite {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.quantite button {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--blanc);
+  border-radius: 50%;
+  background: none;
+  color: var(--blanc);
+  font-size: 20px;
+}
+
+.quantite button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+#quantite {
+  min-width: 24px;
+  font-family: var(--police-titre);
+  font-weight: 900;
+  font-size: 22px;
+  text-align: center;
+}
+
+.panier-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.total {
+  font-family: var(--police-titre);
+  font-weight: 900;
+  font-size: 44px;
+  line-height: 1;
+  color: var(--vert);
+}
+
+.panier-message {
+  color: var(--vert);
+  font-weight: 500;
+}
+
+@media (min-width: 1024px) {
+  .panier {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px;
+    padding: 32px 40px;
+  }
+
+  .panier > div:first-child { flex: 1; }
+
+  .panier-nom { font-size: 30px; }
+
+  .panier-total {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .total { font-size: 64px; }
+
+  .panier-message { width: 100%; }
+}
+
+/* ---------- bon à savoir ---------- */
+.infos-utiles {
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--marge) var(--espace-section);
+}
+
+.infos-utiles div {
+  padding: 18px 0;
+  border-top: 2px solid var(--noir);
+}
+
+.infos-utiles h2 {
+  margin-bottom: 6px;
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: 18px;
+}
+
+@media (min-width: 1024px) {
+  .infos-utiles {
+    flex-direction: row;
+    gap: 48px;
+    padding-top: 32px;
+  }
+
+  .infos-utiles div { flex: 1; }
+  .infos-utiles h2 { font-size: 22px; }
+  .infos-utiles p { font-size: 17px; }
+}
